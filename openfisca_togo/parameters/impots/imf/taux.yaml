@@ -1,0 +1,7 @@
+description: Taux de l'Impôt Minimum Forfaitaire (IMF) — appliqué sur le chiffre d'affaires quand l'IS calculé est inférieur
+metadata:
+  reference: "CGI Togo — Loi de Finances 2025"
+  unit: /1
+values:
+  2000-01-01:
+    value: 0.001

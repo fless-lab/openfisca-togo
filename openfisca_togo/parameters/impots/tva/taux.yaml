@@ -1,0 +1,7 @@
+description: Taux normal de la TVA (Taxe sur la Valeur Ajoutée)
+metadata:
+  reference: "Loi de Finances 2025, art. TVA — CGI Togo, art. 205"
+  unit: /1
+values:
+  2000-01-01:
+    value: 0.18

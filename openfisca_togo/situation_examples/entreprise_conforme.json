@@ -1,0 +1,22 @@
+{
+  "description": "Grande entreprise conforme — CA 200M FCFA, TVA et IS correctement déclarés.",
+  "entreprises": {
+    "E00002": {
+      "chiffre_affaires_annuel": {
+        "2025": 200000000
+      },
+      "benefice_imposable": {
+        "2025": 30000000
+      },
+      "tva_declaree": {
+        "2025": 36000000
+      },
+      "is_declare": {
+        "2025": 8700000
+      },
+      "imf_declare": {
+        "2025": 500000
+      }
+    }
+  }
+}

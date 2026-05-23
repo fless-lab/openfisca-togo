@@ -1,0 +1,48 @@
+description: Barème progressif de l'IRPP (Impôt sur le Revenu des Personnes Physiques) — tranches annuelles en FCFA
+metadata:
+  reference: "CGI Togo — Loi de Finances 2025"
+  unit: currency-XOF
+  note: >
+    L'IRPP est prélevé à la source sur les salaires (retenue mensuelle).
+    Les seuils ci-dessous sont les bornes annuelles du barème progressif.
+brackets:
+  - rate:
+      values:
+        2000-01-01:
+          value: 0.0
+    threshold:
+      values:
+        2000-01-01:
+          value: 0
+  - rate:
+      values:
+        2000-01-01:
+          value: 0.08
+    threshold:
+      values:
+        2000-01-01:
+          value: 900001
+  - rate:
+      values:
+        2000-01-01:
+          value: 0.15
+    threshold:
+      values:
+        2000-01-01:
+          value: 1800001
+  - rate:
+      values:
+        2000-01-01:
+          value: 0.23
+    threshold:
+      values:
+        2000-01-01:
+          value: 3000001
+  - rate:
+      values:
+        2000-01-01:
+          value: 0.35
+    threshold:
+      values:
+        2000-01-01:
+          value: 6000001
