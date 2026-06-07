@@ -1,7 +1,7 @@
-description: Montant minimum de l'IMF (en FCFA), dû même si le CA est nul
+description: Montant minimum du MFP/IMF (en FCFA) pour les contribuables au régime du bénéfice réel
 metadata:
-  reference: "CGI Togo — Loi de Finances 2025"
+  reference: "CGI Togo — Art. 120, Loi de Finances 2025"
   unit: currency-XOF
 values:
   2000-01-01:
-    value: 500000
+    value: 20000

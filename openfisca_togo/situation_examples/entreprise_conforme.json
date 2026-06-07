@@ -1,7 +1,11 @@
 {
-  "description": "Grande entreprise conforme — CA 200M FCFA, TVA et IS correctement déclarés.",
+  "description": "Grande entreprise conforme — CA 200M FCFA, TVA et IS correctement déclarés (taux IS 27%, IMF 1% du CA).",
+  "employes": {
+    "dummy": {}
+  },
   "entreprises": {
     "E00002": {
+      "gerants": ["dummy"],
       "chiffre_affaires_annuel": {
         "2025": 200000000
       },
@@ -12,10 +16,10 @@
         "2025": 36000000
       },
       "is_declare": {
-        "2025": 8700000
+        "2025": 8100000
       },
       "imf_declare": {
-        "2025": 500000
+        "2025": 2000000
       }
     }
   }

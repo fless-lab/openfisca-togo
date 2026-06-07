@@ -1,0 +1,7 @@
+description: Montant minimum annuel de TPU (en FCFA)
+metadata:
+  reference: "CGI Togo — Art. 134, Loi de Finances 2025"
+  unit: currency-XOF
+values:
+  2000-01-01:
+    value: 20000

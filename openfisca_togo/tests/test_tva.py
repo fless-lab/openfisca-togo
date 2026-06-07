@@ -68,11 +68,11 @@ def test_ecart_positif_si_sous_declaration():
     assert abs(ecart[0] - 36_000_000) < 1
 
 
-def test_cas_rsi_paper():
-    """Cas §4 du paper RSI : CA 72M, TVA déclarée 0.
+def test_seuil_2024_vs_2025():
+    """CA 72M FCFA, TVA déclarée 0.
 
     En 2024 (seuil=60M) → assujettie, écart = 72M*18% = 12.96M FCFA.
-    En 2025 (seuil=100M) → non assujettie, écart = 0 (plus assujettie).
+    En 2025 (seuil=100M) → non assujettie, écart = 0.
     """
     sim_2024 = make_simulation(ca_2024=72_000_000, tva_dec_2024=0)
     sim_2025 = make_simulation(ca_2025=72_000_000, tva_dec_2025=0)

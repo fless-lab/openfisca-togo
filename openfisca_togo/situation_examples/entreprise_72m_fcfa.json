@@ -1,7 +1,11 @@
 {
-  "description": "Entreprise avec 72M FCFA de CA — cas du paper RSI (§4). Non assujettie à la TVA avant 2025, assujettie après la révision du seuil à 100M.",
+  "description": "Entreprise avec CA de 72M FCFA illustrant l'impact du changement de seuil TVA (60M→100M) opéré par la Loi de Finances 2025.",
+  "employes": {
+    "dummy": {}
+  },
   "entreprises": {
     "E00001": {
+      "gerants": ["dummy"],
       "chiffre_affaires_annuel": {
         "2024": 72000000,
         "2025": 72000000
@@ -15,8 +19,8 @@
         "2025": 0
       },
       "imf_declare": {
-        "2024": 500000,
-        "2025": 500000
+        "2024": 720000,
+        "2025": 720000
       }
     }
   }

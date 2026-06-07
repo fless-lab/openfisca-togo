@@ -89,13 +89,13 @@ class tva_ecart_non_conformite(Variable):
 
     Valeur positive = sous-déclaration.
     Valeur nulle ou négative = conforme (ou sur-déclaration).
-    Signal principal utilisé par RSI pour le scoring NC_j1.
     """
 
     value_type = float
     entity = Entreprise
     definition_period = YEAR
     label = "Écart TVA (théorique - déclarée) en FCFA"
+    reference = "CGI Togo Art. 177"
     default_value = 0.0
 
     def formula(entreprise, period, parameters):

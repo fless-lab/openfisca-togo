@@ -46,8 +46,8 @@ Entreprise = build_entity(
             "label": "Employé",
         },
     ],
-    containing_entities=["foyer_fiscal"],
 )
+
 
 # ── Foyer fiscal (entité de groupe) ───────────────────────────────────────────
 FoyerFiscal = build_entity(

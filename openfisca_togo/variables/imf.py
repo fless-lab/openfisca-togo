@@ -1,9 +1,11 @@
-"""Impôt Minimum Forfaitaire (IMF) — CGI Togo, Loi de Finances 2025.
+"""Minimum Forfaitaire de Perception (MFP/IMF) — CGI Togo, Loi de Finances 2025.
 
-L'IMF est un plancher d'imposition : toute entreprise doit payer au moins
-max(taux_imf * CA, montant_minimum) même si son IS calculé est inférieur.
+Dénommé "Minimum forfaitaire de perception" dans le CGI (Art. 120, Chapitre IV).
+Couramment abrégé IMF dans la pratique fiscale togolaise.
 
-C'est une règle anti-optimisation fiscale agressive.
+Plancher d'imposition applicable aux entités au régime du bénéfice réel (IS).
+Taux : 1% du CA HT. Montant minimum : 20 000 FCFA (Art. 120).
+Les entités relevant du régime TPU en sont dispensées (Art. 121).
 """
 
 import numpy as np
@@ -16,21 +18,23 @@ from openfisca_togo.entities import Entreprise
 class imf_theorique(Variable):
     """IMF théorique = max(taux × CA, montant_minimum).
 
-    Représente le plancher d'imposition dû indépendamment du bénéfice.
+    Nul pour les entités non assujetties à l'IS (régime TPU).
     """
 
     value_type = float
     entity = Entreprise
     definition_period = YEAR
     label = "IMF théorique (FCFA)"
-    reference = "CGI Togo — Impôt Minimum Forfaitaire"
+    reference = "CGI Togo Art. 120"
     default_value = 0.0
 
     def formula(entreprise, period, parameters):
+        assujetti = entreprise("is_assujetti", period)
         ca = entreprise("chiffre_affaires_annuel", period)
         p = parameters(period).impots.imf
         imf_sur_ca = ca * p.taux
-        return np.maximum(imf_sur_ca, p.montant_minimum)
+        montant = np.maximum(imf_sur_ca, p.montant_minimum)
+        return np.where(assujetti, montant, 0.0)
 
 
 class imf_declare(Variable):
@@ -53,6 +57,7 @@ class imf_ecart_non_conformite(Variable):
     entity = Entreprise
     definition_period = YEAR
     label = "Écart IMF (théorique - déclaré) en FCFA"
+    reference = "CGI Togo Art. 120"
     default_value = 0.0
 
     def formula(entreprise, period, parameters):
@@ -62,16 +67,18 @@ class imf_ecart_non_conformite(Variable):
 
 
 class is_du(Variable):
-    """IS réellement dû après application du plancher IMF.
+    """IS réellement dû après application du plancher IMF (MFP).
 
     is_du = max(is_theorique, imf_theorique).
-    C'est le montant légalement exigible par l'OTR.
+    C'est le montant légalement exigible par l'OTR pour les entités au régime réel.
+    Nul pour les entités relevant du régime TPU.
     """
 
     value_type = float
     entity = Entreprise
     definition_period = YEAR
     label = "IS effectivement dû (avec plancher IMF) en FCFA"
+    reference = "CGI Togo Art. 113 et Art. 120"
     default_value = 0.0
 
     def formula(entreprise, period, parameters):
